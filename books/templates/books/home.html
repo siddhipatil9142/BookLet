@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookLet - Homepage</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="top-left">
+      <img src="/static/images/logo.png" alt="Logo">
+      <span>BookLet</span>
+    </div>
+    <div class="top-right">
+      <a href="{% url 'profile' %}">
+        <img src="{{ request.session.profile_photo|default:'/static/profile.svg' }}" alt="Profile">
+      </a>
+      <div class="hamburger">&#9776;</div>
+      <div class="menu-dropdown">
+        <a href="{% url 'seller_dashboard' %}"><button class="sell-btn">Sell Books</button></a>
+        <a href="{% url 'profile' %}"><button class="profile-btn">Profile</button></a>
+        <button class="sale-btn">Your Sale</button>
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log Out</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Your Sale Popup -->
+  <div id="sale-popup" class="popup-overlay">
+    <div class="popup-content">
+      <span class="close-btn">&times;</span>
+      <h2>Your Sale Info</h2>
+      <p><strong>Username:</strong> {{ sale_info.username|default:'N/A' }}</p>
+      <p><strong>Name:</strong> {{ sale_info.full_name|default:'N/A' }}</p>
+      <p><strong>Books Sold Out:</strong> {{ sale_info.sold_books|default:'0' }}</p>
+      <p><strong>Active Listed Books:</strong> {{ sale_info.active_books|default:'0' }}</p>
+    </div>
+  </div>
+
+  <!-- Contact Seller Popup -->
+  <div id="contact-popup" class="popup-overlay">
+    <div class="popup-content">
+      <span class="close-btn">&times;</span>
+      <h2>Contact Seller</h2>
+      <p><strong>Seller Name:</strong> <span id="seller-name">N/A</span></p>
+      <p><strong>Discord ID:</strong> <span id="seller-discord">N/A</span></p>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <form method="GET" action="{% url 'home' %}" style="flex:1; display:flex; gap:10px;">
+      <input type="text" name="search" placeholder="Search books..." value="{{ request.GET.search|default:'' }}">
+      <button type="submit" class="apply-btn">Search</button>
+    </form>
+
+    <label for="filter-toggle" class="filter-btn">Filter</label>
+    <input type="checkbox" id="filter-toggle">
+    <div class="filter-popup">
+      <form method="GET" action="{% url 'home' %}">
+        <label for="type">Type</label>
+        <select id="type" name="type">
+          <option value="">Select type</option>
+          <option value="Education" {% if request.GET.type|default:'' == "Education" %}selected{% endif %}>Education</option>
+          <option value="Entertainment" {% if request.GET.type|default:'' == "Entertainment" %}selected{% endif %}>Entertainment</option>
+          <option value="Novels" {% if request.GET.type|default:'' == "Novels" %}selected{% endif %}>Novels</option>
+          <option value="Comics" {% if request.GET.type|default:'' == "Comics" %}selected{% endif %}>Comics</option>
+        </select>
+
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre">
+          <option value="">Select genre</option>
+          <option value="Fiction" {% if request.GET.genre|default:'' == "Fiction" %}selected{% endif %}>Fiction</option>
+          <option value="Non-Fiction" {% if request.GET.genre|default:'' == "Non-Fiction" %}selected{% endif %}>Non-Fiction</option>
+          <option value="Biography" {% if request.GET.genre|default:'' == "Biography" %}selected{% endif %}>Biography</option>
+          <option value="History" {% if request.GET.genre|default:'' == "History" %}selected{% endif %}>History</option>
+        </select>
+
+        <label for="price">Price</label>
+        <select id="price" name="price">
+          <option value="">Select price order</option>
+          <option value="low-high" {% if request.GET.price|default:'' == "low-high" %}selected{% endif %}>Low to High</option>
+          <option value="high-low" {% if request.GET.price|default:'' == "high-low" %}selected{% endif %}>High to Low</option>
+        </select>
+
+        <button type="submit" class="apply-btn">Apply Filter</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Book Listings -->
+  <div class="book-listings">
+  {% for item in books %}
+  <div class="book-card">
+    <img src="{{ MEDIA_URL }}{{ item.book.image_url|default:'listingicon.png' }}" alt="{{ item.book.title }}">
+    <h3>{{ item.book.title }}</h3>
+    <p>Author: {{ item.book.author|default:'Unknown' }}</p>
+    <p>Condition: {{ item.book.condition|default:'N/A' }}</p>
+    <p>Price: ₹{{ item.book.price|default:'N/A' }}</p>
+
+    <!-- Seller info -->
+    <button class="contact-btn"
+      data-seller="{{ item.seller_name }}"
+      data-discord="{{ item.seller_discord }}">
+      Contact Seller
+    </button>
+  </div>
+  {% endfor %}
+</div>
+
+
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.querySelector('.hamburger');
+  const menu = document.querySelector('.menu-dropdown');
+  hamburger.addEventListener('click', e => {
+    e.stopPropagation();
+    menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+  });
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) menu.style.display = 'none';
+  });
+
+  // Your Sale Popup
+  const saleBtn = document.querySelector('.sale-btn');
+  const salePopup = document.getElementById('sale-popup');
+  const saleCloseBtn = salePopup.querySelector('.close-btn');
+  saleBtn.addEventListener('click', () => salePopup.style.display = 'flex');
+  saleCloseBtn.addEventListener('click', () => salePopup.style.display = 'none');
+  salePopup.addEventListener('click', e => { if(e.target === salePopup) salePopup.style.display = 'none'; });
+
+  // Contact Seller Popup
+  const contactBtns = document.querySelectorAll('.contact-btn');
+  const contactPopup = document.getElementById('contact-popup');
+  const sellerNameEl = document.getElementById('seller-name');
+  const sellerDiscordEl = document.getElementById('seller-discord');
+  const contactCloseBtn = contactPopup.querySelector('.close-btn');
+
+  contactBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      sellerNameEl.textContent = btn.dataset.seller || 'N/A';
+      sellerDiscordEl.textContent = btn.dataset.discord || 'N/A';
+      contactPopup.style.display = 'flex';
+    });
+  });
+
+  contactCloseBtn.addEventListener('click', () => contactPopup.style.display = 'none');
+  contactPopup.addEventListener('click', e => { if(e.target === contactPopup) contactPopup.style.display = 'none'; });
+</script>
+</body>
+</html>

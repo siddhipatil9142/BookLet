@@ -1,0 +1,176 @@
+/* Body and Centering */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Back Button */
+    .back-symbol {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 1.5rem;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .back-symbol:hover {
+      color: #555;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      justify-content: flex-start;
+    }
+
+    .profile-header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ccc;
+    }
+
+    .profile-header div h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: #333;
+    }
+
+    .profile-header div p {
+      margin: 0;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* Profile Info */
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+    }
+
+    .profile-info div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-info label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #666;
+    }
+
+    .profile-info input {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 100%;
+      background-color: #f5f5f5;
+      cursor: not-allowed;
+    }
+
+    /* Action Buttons */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .buttons button, .buttons a button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .edit-btn { background: #3498db; }
+    .edit-btn:hover { background: #2980b9; }
+
+    .logout-btn { background: #7f8c8d; }
+    .logout-btn:hover { background: #636e72; }
+
+    .delete-btn { background: #e74c3c; }
+    .delete-btn:hover { background: #c0392b; }
+
+    /* Modal */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+      color: #e74c3c;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .modal-content button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-content .cancel-btn { background: #95a5a6; color: #fff; }
+    .modal-content .cancel-btn:hover { background: #7f8c8d; }
+
+    .modal-content .delete-btn { background: #e74c3c; color: #fff; }
+    .modal-content .delete-btn:hover { background: #c0392b; }

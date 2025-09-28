@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Profile</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}" />
+  </head>
+  <body>
+    <!-- Back Button -->
+    <a href="{% url 'home' %}" class="back-symbol">&larr;</a>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="profile-header">
+        {% load static %}
+        <img
+          src="{% if user.profilephoto %}{{ user.profilephoto }}{% else %}{% static 'profile.svg' %}{% endif %}"
+          alt="Profile Photo"/>
+
+        <div>
+          <h2>{{ user.name }}</h2>
+          <p>{{ user.username }}</p>
+        </div>
+      </div>
+
+      <!-- Profile Info -->
+      <div class="profile-info">
+        <div>
+          <label>Name</label
+          ><input type="text" value="{{ user.name }}" readonly />
+        </div>
+        <div>
+          <label>Username</label
+          ><input type="text" value="{{ user.username }}" readonly />
+        </div>
+        <div>
+          <label>Email</label
+          ><input type="email" value="{{ user.email }}" readonly />
+        </div>
+        <div>
+          <label>Discord ID</label
+          ><input type="text" value="{{ user.discord_id }}" readonly />
+        </div>
+        <div>
+          <label>Mobile Number</label
+          ><input type="text" value="{{ user.mobile }}" readonly />
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="buttons">
+        <a href="{% url 'editprofile' %}">
+          <button class="edit-btn">Edit Profile</button></a>
+        <a href="{% url 'logout' %}">
+          <button class="logout-btn">Log Out</button></a>
+        <button class="delete-btn" id="openModalBtn">Delete Account</button>
+      </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal" id="deleteModal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <h2>Are you sure?</h2>
+        <p>Deleting your account is permanent and cannot be undone.</p>
+        <form method="POST" action="{% url 'delete_account' %}">
+          {% csrf_token %}
+          <button type="submit" class="delete-btn">
+            Yes, Delete My Account
+          </button>
+          <button type="button" class="cancel-btn" id="cancelModalBtn">
+            Cancel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById("deleteModal");
+      const openBtn = document.getElementById("openModalBtn");
+      const closeBtn = document.getElementById("closeModalBtn");
+      const cancelBtn = document.getElementById("cancelModalBtn");
+
+      openBtn.addEventListener("click", () => {
+        modal.style.display = "flex";
+      });
+      closeBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+      cancelBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+
+      window.addEventListener("click", (e) => {
+        if (e.target === modal) modal.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding-top: 40px;
+      position: relative;
+    }
+    .back-symbol {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #333;
+      text-decoration: none;
+    }
+    .back-symbol:hover { color: #555; }
+    .edit-card {
+      background-color: #fff;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      margin-top: 20px;
+    }
+    .profile-header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ccc;
+    }
+    .profile-header div h2 { margin: 0 0 5px 0; font-size: 1.4rem; color: #333; }
+    .profile-header div p { margin: 0; color: #555; font-size: 0.95rem; }
+    .profile-info { display: flex; flex-direction: column; gap: 15px; }
+    .profile-info label { font-size: 0.9rem; color: #666; margin-bottom: 5px; }
+    .profile-info input { padding: 10px; font-size: 0.95rem; border-radius: 6px; border: 1px solid #ccc; width: 100%; }
+    .profile-info input[readonly] { background-color: #f5f5f5; cursor: not-allowed; }
+    .save-btn {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #3498db;
+      color: #fff;
+      transition: background-color 0.2s ease;
+    }
+    .save-btn:hover { background-color: #2980b9; }
+
+    

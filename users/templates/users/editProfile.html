@@ -1,0 +1,98 @@
+{% load static %} {% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'css/editprofile.css' %}" />
+  </head>
+  <body>
+    <!-- Back button -->
+    <a href="#" class="back-symbol" onclick="window.history.back()"
+      >&larr; Back</a
+    >
+
+    <div class="edit-card">
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <img
+            id="profile-preview"
+            src="{% if user.profilephoto %}{{ user.profilephoto }}{% else %}{% static 'profile.svg' %}{% endif %}"
+            alt="Profile Photo"
+          />
+          <div>
+            <h2>{{ user.name }}</h2>
+            <p>{{ user.username }}</p>
+          </div>
+        </div>
+
+        <!-- Editable Profile Info -->
+        <div class="profile-info">
+          <div>
+            <label>Name</label>
+            {{ form.name|add_class:"input-field" }}
+          </div>
+
+          <div>
+            <label>Username</label>
+            <input
+              type="text"
+              value="{{ user.username }}"
+              class="input-field"
+              readonly
+            />
+          </div>
+
+          <div>
+            <label>Email</label>
+            <input
+              type="text"
+              value="{{ user.email }}"
+              class="input-field"
+              readonly
+            />
+          </div>
+
+          <div>
+            <label>Discord ID</label>
+            {{ form.discord_id|add_class:"input-field" }}
+          </div>
+
+          <div>
+            <label>Mobile Number</label>
+            {{ form.mobile|add_class:"input-field" }}
+          </div>
+
+          <div>
+            <label>Profile Photo</label>
+            {{ form.profilephoto|add_class:"input-field" }}
+          </div>
+        </div>
+
+        <button type="submit" class="save-btn">Save</button>
+      </form>
+    </div>
+
+    <script>
+      // Live preview for profile photo
+      const profileInput = document.querySelector(
+        'input[type="file"][name="profilephoto"]'
+      );
+      const profilePreview = document.getElementById("profile-preview");
+
+      profileInput.addEventListener("change", function (event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            profilePreview.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    </script>
+  </body>
+</html>
