@@ -1,0 +1,27 @@
+# Python/Django
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+*.log
+
+# Environment
+.env
+venv/
+env/
+
+# Media files (user uploads)
+media/
+
+# Static collected files
+staticfiles/
+*.gz
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

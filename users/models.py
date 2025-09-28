@@ -7,7 +7,7 @@ class User(Document):
     password = StringField(required=True)
     discord_id = StringField()
     mobile = StringField()
-    profilephoto = StringField()  
+    profilephoto = StringField()  # store media file path
 
     def get_full_name(self):
         return self.name

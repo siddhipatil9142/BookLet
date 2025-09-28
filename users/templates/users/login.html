@@ -1,92 +1,93 @@
-{% load static %} {% load widget_tweaks %}
+{% load static %}
+{% load widget_tweaks %}
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BookLet - Login page</title>
-    <link rel="stylesheet" href="{% static 'css/login.css' %}" />
-  </head>
-  <body>
-    <!-- Top Bar -->
-    <div class="topbar">
-      <div class="top-left">
-        <img src="/static/images/logo.png" alt="Logo" />
-        <span>BookLet</span>
-      </div>
-      <div class="top-right">
-        <a href="{% url 'login' %}"><button class="login-btn">Login</button></a>
-        <a href="{% url 'signup' %}"
-          ><button class="sign_up-btn">Sign Up</button></a>
-      </div>
-    </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookLet - Login</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
 
-    <!-- Main Container -->
-    <div class="main-container">
-      <!-- Left Panel with image and info -->
-      <div class="left-panel">
-        <div class="left-panel-content">
-          <h2>Extend the Life of Books</h2>
-          <p>
-            Connect readers to share and sell gently used books, reducing waste
-            while promoting learning and sustainability.
-          </p>
-          <div class="info-grid">
-            <div class="info-card">
-              <span>📚</span>
-              <div>
-                <p class="title">Book Sharing</p>
-                <p class="desc">Connect readers worldwide</p>
-              </div>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="top-left">
+      <img src="{% static 'images/logo.png' %}" alt="Logo">
+      <span>BookLet</span>
+    </div>
+    <div class="top-right">
+      <a href="{% url 'login' %}"><button class="login-btn">Login</button></a>
+      <a href="{% url 'signup' %}"><button class="sign_up-btn">Sign Up</button></a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="left-panel-content">
+        <h2>Extend the Life of Books</h2>
+        <p>Connect readers to share and sell gently used books, reducing waste while promoting learning and sustainability.</p>
+        <div class="info-grid">
+          <div class="info-card">
+            <span>📚</span>
+            <div>
+              <p class="title">Book Sharing</p>
+              <p class="desc">Connect readers worldwide</p>
             </div>
-            <div class="info-card">
-              <span>🌱</span>
-              <div>
-                <p class="title">Eco-Friendly</p>
-                <p class="desc">Reduce paper waste</p>
-              </div>
+          </div>
+          <div class="info-card">
+            <span>🌱</span>
+            <div>
+              <p class="title">Eco-Friendly</p>
+              <p class="desc">Reduce paper waste</p>
             </div>
-            <div class="info-card">
-              <span>🤝</span>
-              <div>
-                <p class="title">Community</p>
-                <p class="desc">Join book clubs & events</p>
-              </div>
+          </div>
+          <div class="info-card">
+            <span>🤝</span>
+            <div>
+              <p class="title">Community</p>
+              <p class="desc">Join book clubs & events</p>
             </div>
-            <div class="info-card">
-              <span>🌍</span>
-              <div>
-                <p class="title">Global Impact</p>
-                <p class="desc">Promote learning everywhere</p>
-              </div>
+          </div>
+          <div class="info-card">
+            <span>🌍</span>
+            <div>
+              <p class="title">Global Impact</p>
+              <p class="desc">Promote learning everywhere</p>
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Right Panel: Login Form -->
-      <div class="right-panel">
-        <form method="POST" class="login-form">
-          {% csrf_token %}
-          <h2>Login</h2>
-          {{ form.username|attr:"placeholder=Username required"
-          |add_class:"input-field" }} {{
-          form.password|attr:"placeholder=Password required"
-          |add_class:"input-field" }}
-          
-          <!-- Non-field errors (invalid username/password) -->
-          {% if form.non_field_errors %}
+    <!-- Right Panel: Login Form -->
+    <div class="right-panel">
+      <form method="POST" class="login-form">
+        {% csrf_token %}
+        <h2>Login</h2>
+
+        <!-- Username & Password -->
+        {{ form.username|attr:"placeholder=Username required"|add_class:"input-field" }}
+        {{ form.password|attr:"placeholder=Password required"|add_class:"input-field" }}
+
+        <!-- Non-field errors -->
+        {% if form.non_field_errors %}
           <div class="messages">
             {% for error in form.non_field_errors %}
-            <p>{{ error }}</p>
+              <p>{{ error }}</p>
             {% endfor %}
           </div>
-          {% endif %}
+        {% endif %}
 
-          <!-- Submit button -->
-          <button type="submit">Login</button>
-        </form>
-      </div>
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
     </div>
-  </body>
+
+  </div>
+
+</body>
 </html>

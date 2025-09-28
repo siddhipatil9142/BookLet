@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Edit Profile</title>
     <link rel="stylesheet" href="{% static 'css/editprofile.css' %}" />
+    <style>
+      /* Hide the file input */
+      #profilephoto-input {
+        display: none;
+      }
+      /* Make profile image cursor pointer */
+      #profile-preview {
+        cursor: pointer;
+      }
+    </style>
   </head>
   <body>
     <!-- Back button -->
@@ -16,13 +26,15 @@
     <div class="edit-card">
       <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
+
         <!-- Profile Header -->
         <div class="profile-header">
           <img
             id="profile-preview"
-            src="{% if user.profilephoto %}{{ user.profilephoto }}{% else %}{% static 'profile.svg' %}{% endif %}"
+            src="{% if user.profilephoto and user.profilephoto.url %}{{ user.profilephoto.url }}{% else %}{% static 'images/profile.svg' %}{% endif %}"
             alt="Profile Photo"
           />
+
           <div>
             <h2>{{ user.name }}</h2>
             <p>{{ user.username }}</p>
@@ -68,7 +80,8 @@
 
           <div>
             <label>Profile Photo</label>
-            {{ form.profilephoto|add_class:"input-field" }}
+            <!-- Hidden file input -->
+            <input type="file" name="profilephoto" id="profilephoto-input" />
           </div>
         </div>
 
@@ -77,12 +90,15 @@
     </div>
 
     <script>
-      // Live preview for profile photo
-      const profileInput = document.querySelector(
-        'input[type="file"][name="profilephoto"]'
-      );
       const profilePreview = document.getElementById("profile-preview");
+      const profileInput = document.getElementById("profilephoto-input");
 
+      // Clicking image triggers file picker
+      profilePreview.addEventListener("click", () => {
+        profileInput.click();
+      });
+
+      // Live preview
       profileInput.addEventListener("change", function (event) {
         const file = event.target.files[0];
         if (file) {

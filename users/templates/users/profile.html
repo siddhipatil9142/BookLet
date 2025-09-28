@@ -16,8 +16,9 @@
       <div class="profile-header">
         {% load static %}
         <img
-          src="{% if user.profilephoto %}{{ user.profilephoto }}{% else %}{% static 'profile.svg' %}{% endif %}"
-          alt="Profile Photo"/>
+          src="{% if user.profilephoto and user.profilephoto.url %}{{ user.profilephoto.url }}{% else %}{% static 'images/profile.svg' %}{% endif %}"
+          alt="Profile Photo"
+        />
 
         <div>
           <h2>{{ user.name }}</h2>
@@ -52,9 +53,11 @@
       <!-- Action Buttons -->
       <div class="buttons">
         <a href="{% url 'editprofile' %}">
-          <button class="edit-btn">Edit Profile</button></a>
+          <button class="edit-btn">Edit Profile</button></a
+        >
         <a href="{% url 'logout' %}">
-          <button class="logout-btn">Log Out</button></a>
+          <button class="logout-btn">Log Out</button></a
+        >
         <button class="delete-btn" id="openModalBtn">Delete Account</button>
       </div>
     </div>

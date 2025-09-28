@@ -74,10 +74,3 @@ MEDIA_ROOT = BASE_DIR / 'media'
 os.makedirs(MEDIA_ROOT, exist_ok=True)
 
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',  # required by Django
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
-
